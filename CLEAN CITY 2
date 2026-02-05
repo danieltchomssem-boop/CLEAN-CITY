@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>KLEAN CAM - SYSTEM</title>
+</head>
+<body>
+  <h1>KLEAN CAM - SYSTEM</h1>
+  <div id="result"></div>
+
+  <script>
+    let name = '';
+    let phone = '';
+    let wasteType = 0;
+    let center = 0;
+    let kg = 0;
+    let id = 0;
+    let money = 0;
+    let log = 0;
+
+    function init() {
+      log = prompt("Do you want to \n1. LOGIN \n OR TO \n2. SIGN IN");
+      if (log == 1) {
+        login();
+      } else if (log == 2) {
+        signin();
+      } else {
+        document.getElementById('result').innerHTML = "Invalid choice";
+      }
+    }
+
+    function login() {
+      id = prompt("ENTER YOUR ID:");
+      if (id == 0000) {
+        document.getElementById('result').innerHTML = " WELCOME HOME DANY. \nThank you for participating in the cleanliness of the city.<br><br>";
+        chooseWaste();
+      } else {
+        document.getElementById('result').innerHTML = "ERROR, WRONG ID";
+      }
+    }
+
+    function signin() {
+      name = prompt("Enter your name:");
+      phone = prompt("Enter your phone number:");
+      document.getElementById('result').innerHTML = `Welcome, ${name}<br>Thank you for participating in the cleanliness of the city.<br><br>`;
+      chooseWaste();
+    }
+
+    function chooseWaste() {
+      wasteType = prompt("What waste are you proposing?\n1. Organic waste (food, tissues, natural waste)\n2. Inorganic waste (plastics, metals, glasses)");
+      if (wasteType == 1) {
+        organicWaste();
+      } else if (wasteType == 2) {
+        inorganicWaste();
+      } else {
+        document.getElementById('result').innerHTML = "Invalid waste type";
+      }
+    }
+
+    function organicWaste() {
+      kg = prompt("Enter the number of kilograms of waste:");
+      money = kg * 500;
+      document.getElementById('result').innerHTML += `You have received: ${money} FCFA<br>`;
+      document.getElementById('result').innerHTML += "The car will come and collect your waste at 5:30 PM.<br>";
+    }
+
+    function inorganicWaste() {
+      kg = prompt("Enter the number of kilograms of waste:");
+      money = kg * 500;
+      document.getElementById('result').innerHTML += `You have received: ${money} FCFA<br>`;
+      document.getElementById('result').innerHTML += "The car will come and collect your waste at 5:30 PM.<br>";
+    }
+
+    init();
+  </script>
+</body>
+</html>
