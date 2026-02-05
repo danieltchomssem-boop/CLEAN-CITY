@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>KLEAN CAM - SYSTEM</title>
+</head>
+<body>
+  <h1>KLEAN CAM - SYSTEM</h1>
+  <div id="loginForm">
+    <button onclick="showLogin()">LOGIN</button>
+    <button onclick="showSignin()">SIGN IN</button>
+  </div>
+
+  <div id="result"></div>
+
+  <script>
+    let users = JSON.parse(localStorage.getItem('users')) || {};
+
+    function showLogin() {
+      let id = prompt("Enter your ID:");
+      if (users[id]) {
+        document.getElementById('result').innerHTML = `Welcome back, ${users[id].name}`;
+        chooseWaste();
+      } else {
+        document.getElementById('result').innerHTML = "ID not found";
+      }
+    }
+
+    function showSignin() {
+      let id = prompt("Create an ID:");
+      let name = prompt("Enter your name:");
+      let phone = prompt("Enter your phone:");
+      users[id] = { name, phone };
+      localStorage.setItem('users', JSON.stringify(users));
+      document.getElementById('result').innerHTML = `Account created, ${name}`;
+      chooseWaste();
+    }
+
+    // reste du code...
+  </script>
+</body>
+</html>
